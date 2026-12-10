@@ -1,0 +1,111 @@
+# Runs the stereo2tiles end-to-end test (WorldView-3, Buenos Aires, lidar check)
+# on a GitHub-hosted runner. Runs on pushes to main that touch the code, or by hand
+# (Actions > stereo2tiles test > Run workflow). Results: the run's summary page, the
+# uploaded artifact, and a small results/run-<n> branch (reports and logs).
+name: stereo2tiles test
+
+on:
+  push:
+    branches: [main]
+    paths: ["stereo2tiles.py", "test/**", ".github/workflows/test.yml"]
+  workflow_dispatch:
+    inputs:
+      asp_release:
+        description: "ASP release tag on NeoGeographyToolkit/StereoPipeline"
+        default: "3.7.0"
+
+permissions:
+  contents: write   # only for pushing the results/run-<n> branch
+
+jobs:
+  buenos-aires:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350          # GitHub stops jobs at 6 h
+    env:
+      TOOLS_DIR: "."
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Use the runner's large temporary disk
+        run: |
+          df -h / /mnt
+          sudo mkdir -p /mnt/work && sudo chown "$USER" /mnt/work
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Python packages and GDAL
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q gdal-bin
+          pip install numpy rasterio pillow pydelatin quantized-mesh-encoder
+
+      - name: Install ASP ${{ inputs.asp_release || '3.7.0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /mnt/work
+          tag="${{ inputs.asp_release || '3.7.0' }}"
+          if ! gh release download "$tag" -R NeoGeographyToolkit/StereoPipeline -p '*x86_64-Linux.tar.bz2'; then
+            echo "No *x86_64-Linux.tar.bz2 in release $tag. Its files are:"
+            gh release view "$tag" -R NeoGeographyToolkit/StereoPipeline --json assets -q '.assets[].name'
+            exit 1
+          fi
+          tar xjf StereoPipeline-*x86_64-Linux.tar.bz2
+          rm StereoPipeline-*x86_64-Linux.tar.bz2
+          # Appended, so the runner's python3 and GDAL come first.
+          echo "PATH=$PATH:$(ls -d /mnt/work/StereoPipeline-*/bin)" >> "$GITHUB_ENV"
+
+      - name: Check tools
+        run: |
+          point2dem --version | head -2
+          gdalinfo --version
+          nproc; free -g
+
+      - name: Run the test
+        env:
+          WORK: /mnt/work/test
+        run: bash "$TOOLS_DIR/test/run_buenos_aires_test.sh"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '### Lidar check'
+            echo '```'
+            cat /mnt/work/test/out/lidar_check.txt 2>/dev/null || echo "(no lidar check: see the logs artifact)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: stereo2tiles-buenos-aires
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            /mnt/work/test/out/lidar_check.txt
+            /mnt/work/test/out/quality_report.json
+            /mnt/work/test/out/logs/
+            /mnt/work/test/out/final/
+            /mnt/work/test/out/tiles/
+
+      - name: Publish reports and logs to a results branch
+        if: always()
+        run: |
+          res="$RUNNER_TEMP/results"
+          mkdir -p "$res"
+          out=/mnt/work/test/out
+          cp "$out/lidar_check.txt" "$out/quality_report.json" "$res/" 2>/dev/null || true
+          if [ -d "$out/logs" ]; then cp -r "$out/logs" "$res/logs"; fi
+          echo "run ${{ github.run_number }}, commit ${{ github.sha }}, job status ${{ job.status }}" > "$res/RUN.txt"
+          cd "$res"
+          git init -q -b "results/run-${{ github.run_number }}"
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Test results of run ${{ github.run_number }} (${{ job.status }})"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" \
+            "HEAD:refs/heads/results/run-${{ github.run_number }}"
