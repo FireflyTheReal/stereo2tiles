@@ -11,7 +11,7 @@ WSL2 or macOS.
 | mapproject | mapproject | project both images onto the base DEM, same grid and box |
 | stereo | parallel_stereo | `asp_mgm` with subpixel mode 9 → point cloud |
 | dem | point2dem | 2 m DEM plus the triangulation error image |
-| coreg | pc_align (Nuth & Kääb) | shift to the base DEM; kept only if the fit improves |
+| coreg | pc_align (Nuth & Kääb) | shift to the base DEM: heights only when the base DEM is coarse (`coreg_mode`), kept only if the fit improves |
 | cleanup | — | delete the point clouds and correlation files at once |
 | finalize | dem_mosaic, dem_geoid, gdal_translate | mask bad points, fill holes, blend in the base DEM, write COGs |
 | ortho | mapproject | orthoimage on the new DEM (optional) |

@@ -111,7 +111,12 @@ CONFIG = {
     "subpixel_mode": 9,
 
     # Co-registration to the base DEM (Nuth & Kaab, translation only).
+    # coreg_mode: "vertical" applies only the height shift, "full" also the
+    # horizontal one, "auto" = vertical when the base DEM is much coarser than
+    # the output (a 30 m DEM cannot fix a 2 m DEM's horizontal position; the
+    # Buenos Aires lidar test confirmed this).
     "coregister": True,
+    "coreg_mode": "auto",
     "coreg_max_displacement_m": 40.0,
 
     # Triangulation error filter: threshold = median + k * NMAD, clamped.
@@ -222,6 +227,7 @@ class Runner:
         self.counter = 0
         self.peak_work_bytes = 0
         self._proc = None
+        self.last_log = None
 
     def check_disk(self) -> None:
         if self.dry_run:
@@ -243,6 +249,7 @@ class Runner:
         cmd = [str(c) for c in cmd]
         self.counter += 1
         logfile = self.out / "logs" / f"{self.counter:02d}_{name}.log"
+        self.last_log = logfile
         printable = " ".join(_quote(c) for c in cmd)
         log.info("$ %s", printable)
         if self.dry_run:
@@ -702,6 +709,19 @@ class Pipeline:
                     "--threads", self.threads, ref30, src30, "-o", self.d["align"] / "run"],
                    "pc_align_nuth")
         transform = self.d["align"] / "run-transform.txt"
+        mode = c["coreg_mode"]
+        if mode == "auto":
+            mode = "vertical" if self.base_res_m() > 5 * c["dem_spacing"] else "full"
+        ned = None
+        if not self.dry_run:
+            ned = self.read_ned(self.r.last_log)
+            m.update(coreg_mode=mode, coreg_ned_m=ned)
+            log.info("Nuth & Kaab shift (north, east, down): %s m -> applying %s",
+                     ", ".join(f"{v:+.2f}" for v in ned) if ned else "?", mode)
+            if mode == "vertical":
+                if ned is None:
+                    raise PipelineError(f"Could not read the shift from {self.r.last_log}")
+                transform = self.vertical_transform(ned[2], self.d["align"] / "vertical-transform.txt")
         # Apply the transform to the full point cloud and grid it again on the
         # same 2 m grid (one gridding, no DEM-to-DEM resampling).
         self.r.run(["pc_align", "--max-displacement", -1, "--num-iterations", 0,
@@ -738,6 +758,35 @@ class Pipeline:
         m.update(coreg_shift_m=shift, coreg_before=before, coreg_after=after,
                  coreg_applied=better, dem_choice=str(chosen))
         self.save_meta()
+
+    def base_res_m(self) -> float:
+        import rasterio
+        with rasterio.open(self.d["base"] / "base_ell_filled.tif") as ds:
+            res = abs(ds.transform.a)
+            if ds.crs and ds.crs.is_geographic:
+                lat = (self.meta["aoi_lonlat"][1] + self.meta["aoi_lonlat"][3]) / 2
+                res *= 111320.0 * math.cos(math.radians(lat))
+        return res
+
+    @staticmethod
+    def read_ned(logfile) -> list | None:
+        if not logfile or not Path(logfile).exists():
+            return None
+        mt = re.search(r"Translation vector \(North-East-Down, meters\): Vector3\(([^,]+),([^,]+),([^)]+)\)",
+                       Path(logfile).read_text(errors="replace"))
+        return [float(v) for v in mt.groups()] if mt else None
+
+    def vertical_transform(self, down_m: float, path: Path) -> Path:
+        """A pc_align-style 4x4 ECEF transform that moves points by down_m along
+        the local vertical at the AOI centre (positive = down)."""
+        aoi = self.meta["aoi_lonlat"]
+        lat = math.radians((aoi[1] + aoi[3]) / 2)
+        lon = math.radians((aoi[0] + aoi[2]) / 2)
+        up = (math.cos(lat) * math.cos(lon), math.cos(lat) * math.sin(lon), math.sin(lat))
+        t = [-down_m * u for u in up]
+        path.write_text("\n".join([f"1 0 0 {t[0]:.6f}", f"0 1 0 {t[1]:.6f}",
+                                   f"0 0 1 {t[2]:.6f}", "0 0 0 1"]) + "\n")
+        return path
 
     @staticmethod
     def read_translation(path: Path) -> float:
