@@ -1,0 +1,4 @@
+# gdal_translate -of COG -co COMPRESS=DEFLATE -co BLOCKSIZE=512 -co OVERVIEWS=AUTO -co RESAMPLING=AVERAGE -co BIGTIFF=IF_SAFER -co PREDICTOR=YES /mnt/work/test/out/final/work_stereo_only.tif /mnt/work/test/out/final/dem_2m_stereo_only_ellipsoid.tif
+# started 2026-12-10T21:12:23.970112
+Input file size is 1168, 1239
+0...10...20...30...40...50...60...70...80...90...100 - done.

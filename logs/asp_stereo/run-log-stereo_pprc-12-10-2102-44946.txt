@@ -1,0 +1,115 @@
+ASP 3.7.0
+Build ID: 4d34ce366
+Build date: 2026-06-08
+
+/mnt/work/StereoPipeline-3.7.0-2026-06-08-x86_64-Linux/libexec/stereo_pprc -t dg --stereo-algorithm asp_mgm --subpixel-mode 9 --alignment-method none --bundle-adjust-prefix /mnt/work/test/out/ba/run /mnt/work/test/out/map/left_map.tif /mnt/work/test/out/map/right_map.tif /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML /mnt/work/test/out/stereo/run /mnt/work/test/out/base/base_ell_smooth.tif --corr-seed-mode 1 --sgm-collar-size 256 --threads 4 
+
+uname -a
+Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+cat /proc/meminfo 2>/dev/null | grep MemTotal
+MemTotal:       16367500 kB
+
+cat /proc/cpuinfo 2>/dev/null | tail -n 25
+model		: 2
+model name	: AMD EPYC 9V45 96-Core Processor
+stepping	: 1
+microcode	: 0xffffffff
+cpu MHz		: 4525.248
+cache size	: 1024 KB
+physical id	: 0
+siblings	: 4
+core id		: 1
+cpu cores	: 2
+apicid		: 3
+initial apicid	: 3
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 28
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm avx512_vp2intersect
+bugs		: sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass srso spectre_v2_user
+bogomips	: 5192.24
+TLB size	: 192 4K pages
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 48 bits physical, 48 bits virtual
+power management:
+
+
+sysctl -a hw 2>/dev/null | grep -E "ncpu|byteorder|memsize|cpufamily|cachesize|mmx|sse|machine|model" | grep -v ipv6
+
+
+
+Vision Workbench log started at 2026-12-10 21:02:47.
+
+2026-12-10 21:02:47 {0} [ console ] : Using session: dgmapdg
+2026-12-10 21:02:47 {0} [ console ] : Images before mapprojection: /mnt/work/test/data/left.NTF /mnt/work/test/data/right.NTF
+2026-12-10 21:02:47 {0} [ console ] : Mapprojection cameras: /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML
+2026-12-10 21:02:47 {0} [ console ] : Mapprojected images bundle adjustment prefixes: /mnt/work/test/out/ba/run /mnt/work/test/out/ba/run
+2026-12-10 21:02:47 {0} [ console ] : Mapprojection cam types: dg dg
+2026-12-10 21:02:47 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-left.adjust
+2026-12-10 21:02:47 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-right.adjust
+2026-12-10 21:02:47 {0} [ console ] : Loading camera model: /mnt/work/test/out/map/left_map.tif /mnt/work/test/data/left.XML
+2026-12-10 21:02:47 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-left.adjust
+2026-12-10 21:02:47 {0} [ console ] : Loading camera model: /mnt/work/test/out/map/right_map.tif /mnt/work/test/data/right.XML
+2026-12-10 21:02:47 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-right.adjust
+2026-12-10 21:02:47 {0} [ console ] : Distance between camera centers: 255824 meters.
+2026-12-10 21:02:47 {0} [ console ] : Image files:  /mnt/work/test/out/map/left_map.tif, /mnt/work/test/out/map/right_map.tif
+2026-12-10 21:02:47 {0} [ console ] : Camera files: /mnt/work/test/data/left.XML, /mnt/work/test/data/right.XML
+2026-12-10 21:02:47 {0} [ console ] : Input DEM: /mnt/work/test/out/base/base_ell_smooth.tif
+2026-12-10 21:02:47 {0} [ console ] : Computing statistics for /mnt/work/test/out/map/left_map.tif
+2026-12-10 21:02:47 {0} [ console ] : Using downsample scale: 6
+2026-12-10 21:02:48 {0} [ console ] : 	Writing stats file: /mnt/work/test/out/stereo/run-left_map-stats.tif
+2026-12-10 21:02:48 {0} [ console ] : 	lo: 168.211 hi: 2107.02 mean: 564.148 std_dev: 295.705
+2026-12-10 21:02:48 {0} [ console ] : Left image stats time: 0.463281
+2026-12-10 21:02:48 {0} [ console ] : Computing statistics for /mnt/work/test/out/map/right_map.tif
+2026-12-10 21:02:48 {0} [ console ] : Using downsample scale: 6
+2026-12-10 21:02:48 {0} [ console ] : 	Writing stats file: /mnt/work/test/out/stereo/run-right_map-stats.tif
+2026-12-10 21:02:48 {0} [ console ] : 	lo: 146.713 hi: 2133.13 mean: 487.459 std_dev: 305.395
+2026-12-10 21:02:48 {0} [ console ] : Right image stats time: 0.469322
+2026-12-10 21:02:48 {0} [ console ] : 	--> Applying alignment method: none
+2026-12-10 21:02:48 {0} [ console ] : 	--> Normalize images globally.
+2026-12-10 21:02:48 {0} [ console ] : Left image value bounds: [-123.33 1155.56]
+2026-12-10 21:02:48 {0} [ console ] : Right image value bounds: [-123.33 1155.56]
+2026-12-10 21:02:48 {0} [ console ] : 	--> Writing pre-aligned images.
+2026-12-10 21:02:48 {0} [ console ] : 	--> Writing: /mnt/work/test/out/stereo/run-L.tif
+2026-12-10 21:02:49 {0} [ console ] : Writing left image elapsed time: 0.959423 s
+2026-12-10 21:02:49 {0} [ console ] : 	--> Writing: /mnt/work/test/out/stereo/run-R.tif
+2026-12-10 21:02:50 {0} [ console ] : Writing right image elapsed time: 0.943851 s
+2026-12-10 21:02:50 {0} [ console ] : 	--> Generating image masks.
+2026-12-10 21:02:51 {0} [ console ] : Writing masks: /mnt/work/test/out/stereo/run-lMask.tif /mnt/work/test/out/stereo/run-rMask.tif.
+2026-12-10 21:02:52 {0} [ console ] : Creating subimages and submasks. Subsampling by 0.267275 by using a tile of size 256 and 4 threads.
+2026-12-10 21:02:52 {0} [ console ] : Computing interest points matches.
+2026-12-10 21:02:52 {0} [ console ] : 	    * Detecting interest points.
+2026-12-10 21:02:52 {0} [ console ] : 	--> Matching interest points using homography.
+2026-12-10 21:02:52 {0} [ console ] : 	    Looking for interest points in left image.
+2026-12-10 21:02:52 {0} [ console ] : 	    Using 166 interest points per tile (1024^2 px).
+2026-12-10 21:02:52 {0} [ console ] : 	    Detecting IP
+2026-12-10 21:02:54 {0} [ console ] : 	    Removing IP near nodata with radius 4
+2026-12-10 21:02:54 {0} [ console ] : 	    Building descriptors
+2026-12-10 21:02:54 {0} [ console ] : 	    Number of interest points: 4996
+2026-12-10 21:02:54 {0} [ console ] : 	    Writing interest points: /mnt/work/test/out/stereo/run-L.vwip
+2026-12-10 21:02:54 {0} [ console ] : 	    Looking for interest points in right image.
+2026-12-10 21:02:54 {0} [ console ] : 	    Using 166 interest points per tile (1024^2 px).
+2026-12-10 21:02:54 {0} [ console ] : 	    Detecting IP
+2026-12-10 21:02:56 {0} [ console ] : 	    Removing IP near nodata with radius 4
+2026-12-10 21:02:56 {0} [ console ] : 	    Building descriptors
+2026-12-10 21:02:56 {0} [ console ] : 	    Number of interest points: 4996
+2026-12-10 21:02:56 {0} [ console ] : 	    Writing interest points: /mnt/work/test/out/stereo/run-R.vwip
+2026-12-10 21:02:56 {0} [ console ] : Elapsed time in ip detection: 4.14252 s.
+2026-12-10 21:02:56 {0} [ console ] : 	--> Uniqueness threshold: 0.8
+2026-12-10 21:02:57 {0} [ console ] : Elapsed time in ip matching: 0.402322 s.
+2026-12-10 21:02:57 {0} [ console ] : 	    Matched points: 1823
+2026-12-10 21:02:57 {0} [ console ] : 	    Filtering interest point matches using homography.
+2026-12-10 21:02:57 {0} [ console ] : 	    Homography ip filter inlier threshold: 200
+2026-12-10 21:02:57 {0} [ console ] : 	    RANSAC iterations:                     1000
+2026-12-10 21:02:57 {0} [ console ] : Homography matrix:
+Matrix3x3((0.999932,-5.44051e-05,0.0205348)(-0.000272962,0.999786,0.468105)(-2.33437e-08,-1.5782e-08,1))
+2026-12-10 21:02:57 {0} [ console ] : Number of inliers: 1677.
+2026-12-10 21:02:57 {0} [ console ] : Filtering time: 0.665705 seconds.
+2026-12-10 21:02:57 {0} [ console ] : 	    * Writing match file: /mnt/work/test/out/stereo/run-L__R.match
+2026-12-10 21:02:58 {0} [ console ] : Convergence angle percentiles (in degrees) based on interest point matches:
+2026-12-10 21:02:58 {0} [ console ] : 	25% 22.2825, 50% 22.2835, 75% 22.2844.
+2026-12-10 21:02:58 {0} [ console ] : 
+[ 2026-Dec-10 21:02:58 ]: PREPROCESSING FINISHED

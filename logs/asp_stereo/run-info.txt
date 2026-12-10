@@ -1,0 +1,8 @@
+images: /mnt/work/test/out/map/left_map.tif /mnt/work/test/out/map/right_map.tif 
+cameras: /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML 
+input_dem: /mnt/work/test/out/base/base_ell_smooth.tif
+output_prefix: /mnt/work/test/out/stereo/run
+alignment_method: none
+stereo_session: dgmapdg
+left_image_crop_win: 0 0 0 0
+right_image_crop_win: 0 0 0 0

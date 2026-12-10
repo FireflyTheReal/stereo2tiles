@@ -1,0 +1,95 @@
+20:52:36 INFO    ASP 3.7.0, 4 threads, 16 GB RAM
+20:52:36 INFO    == prepare
+20:52:36 INFO    AOI 2.34 x 2.48 km, EPSG:32721, 31 Mpx at 0.50 m, peak disk about 2.6 GB
+20:52:36 INFO    $ gdalwarp -overwrite -te -58.75 -34.65 -58.425000000000004 -34.328 -te_srs EPSG:4326 -r bilinear -ot Float32 -dstnodata -9999.0 -co COMPRESS=DEFLATE -co TILED=YES /mnt/work/test/data/copernicus_glo30.tif /mnt/work/test/out/base/base_crop.tif
+20:52:36 INFO      crop_base done in 0.0 min
+20:52:36 INFO    $ dem_geoid --geoid EGM2008 --reverse-adjustment --threads 4 /mnt/work/test/out/base/base_crop.tif -o /mnt/work/test/out/base/base_ell
+20:52:37 INFO      base_to_ellipsoid done in 0.0 min
+20:52:37 INFO    $ dem_mosaic --hole-fill-length 400 --threads 4 /mnt/work/test/out/base/base_ell-adj.tif -o /mnt/work/test/out/base/base_ell_filled.tif
+20:52:39 INFO      base_fill done in 0.0 min
+20:52:39 INFO    $ dem_mosaic --dem-blur-sigma 2 --threads 4 /mnt/work/test/out/base/base_ell_filled.tif -o /mnt/work/test/out/base/base_ell_smooth.tif
+20:52:39 INFO      base_smooth done in 0.0 min
+20:52:39 INFO    == align
+20:52:39 INFO    $ bundle_adjust -t dg /mnt/work/test/data/left.NTF /mnt/work/test/data/right.NTF /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML -o /mnt/work/test/out/ba/run --threads 4 --num-passes 2 --proj-str '+proj=utm +zone=21 +south +datum=WGS84 +units=m +no_defs' --proj-win 350868.0 6179040.0 357604.0 6185918.0
+20:57:39 INFO      ... bundle_adjust running for 5 min
+21:01:51 INFO      bundle_adjust done in 9.2 min
+21:01:51 INFO    Median convergence angle 22.3 deg
+21:01:51 INFO    == mapproject
+21:01:51 INFO    $ mapproject -t dg --t_srs '+proj=utm +zone=21 +south +datum=WGS84 +units=m +no_defs' --tr 0.5 --t_projwin 352868.0 6181040.0 355604.0 6183918.0 --bundle-adjust-prefix /mnt/work/test/out/ba/run --threads 4 /mnt/work/test/out/base/base_ell_smooth.tif /mnt/work/test/data/left.NTF /mnt/work/test/data/left.XML /mnt/work/test/out/map/left_map.tif
+21:02:18 INFO      mapproject_left done in 0.5 min
+21:02:18 INFO    $ mapproject -t dg --t_srs '+proj=utm +zone=21 +south +datum=WGS84 +units=m +no_defs' --tr 0.5 --t_projwin 352868.0 6181040.0 355604.0 6183918.0 --bundle-adjust-prefix /mnt/work/test/out/ba/run --threads 4 /mnt/work/test/out/base/base_ell_smooth.tif /mnt/work/test/data/right.NTF /mnt/work/test/data/right.XML /mnt/work/test/out/map/right_map.tif
+21:02:45 INFO      mapproject_right done in 0.5 min
+21:02:45 INFO    == stereo
+21:02:45 INFO    $ parallel_stereo -t dg --stereo-algorithm asp_mgm --subpixel-mode 9 --alignment-method none --corr-seed-mode 1 --bundle-adjust-prefix /mnt/work/test/out/ba/run --processes 2 --threads-multiprocess 2 --threads-singleprocess 4 --keep-only '-PC.tif -L.tif .txt' /mnt/work/test/out/map/left_map.tif /mnt/work/test/out/map/right_map.tif /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML /mnt/work/test/out/stereo/run /mnt/work/test/out/base/base_ell_smooth.tif
+21:07:45 INFO      ... parallel_stereo running for 5 min
+21:11:02 INFO      parallel_stereo done in 8.3 min
+21:11:02 INFO    == dem
+21:11:02 INFO    $ point2dem --t_srs '+proj=utm +zone=21 +south +datum=WGS84 +units=m +no_defs' --tr 2.0 --t_projwin 353068.0 6181240.0 355404.0 6183718.0 --gdal-tap --nodata-value -9999.0 --threads 4 -o /mnt/work/test/out/dem/raw --errorimage /mnt/work/test/out/stereo/run-PC.tif
+21:11:32 INFO      point2dem done in 0.5 min
+21:11:32 INFO    Triangulation error: median 0.06 m, NMAD 0.05 m -> mask above 0.75 m
+21:11:32 INFO    == coreg
+21:11:32 INFO    $ gdalwarp -overwrite -t_srs EPSG:32721 -tr 30 30 -te 353068.0 6181240.0 355404.0 6183718.0 -dstnodata -9999.0 -ot Float32 -r cubic /mnt/work/test/out/base/base_ell_filled.tif /mnt/work/test/out/align/ref_30m.tif
+21:11:32 INFO      coreg_ref30 done in 0.0 min
+21:11:32 INFO    $ gdalwarp -overwrite -t_srs EPSG:32721 -tr 30 30 -te 353068.0 6181240.0 355404.0 6183718.0 -dstnodata -9999.0 -ot Float32 -r average /mnt/work/test/out/dem/raw-DEM.tif /mnt/work/test/out/align/src_30m.tif
+21:11:32 INFO      coreg_src30 done in 0.0 min
+21:11:32 INFO    $ pc_align --alignment-method nuth --compute-translation-only --max-displacement 40.0 --threads 4 /mnt/work/test/out/align/ref_30m.tif /mnt/work/test/out/align/src_30m.tif -o /mnt/work/test/out/align/run
+21:11:36 INFO      pc_align_nuth done in 0.1 min
+21:11:36 INFO    $ pc_align --max-displacement -1 --num-iterations 0 --initial-transform /mnt/work/test/out/align/run-transform.txt --save-transformed-source-points --threads 4 /mnt/work/test/out/align/ref_30m.tif /mnt/work/test/out/stereo/run-PC.tif -o /mnt/work/test/out/align/apply
+21:11:49 INFO      pc_align_apply done in 0.2 min
+21:11:49 INFO    $ point2dem --t_srs '+proj=utm +zone=21 +south +datum=WGS84 +units=m +no_defs' --tr 2.0 --t_projwin 353068.0 6181240.0 355404.0 6183718.0 --gdal-tap --nodata-value -9999.0 --threads 4 -o /mnt/work/test/out/dem/aligned /mnt/work/test/out/align/apply-trans_source.tif
+21:12:18 INFO      point2dem_aligned done in 0.5 min
+21:12:18 INFO    vs base DEM before: median -2.35 m NMAD 1.21 m | after: median -0.11 m NMAD 1.21 m | shift 6.46 m
+21:12:18 INFO    $ bundle_adjust -t dg /mnt/work/test/data/left.NTF /mnt/work/test/data/right.NTF /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML --input-adjustments-prefix /mnt/work/test/out/ba/run --initial-transform /mnt/work/test/out/align/run-transform.txt --apply-initial-transform-only -o /mnt/work/test/out/ba_aligned/run
+21:12:19 INFO      ba_apply_transform done in 0.0 min
+21:12:19 INFO    == cleanup
+21:12:19 INFO    Cleanup freed 0.9 GB; work folder now 0.2 GB
+21:12:19 INFO    == finalize
+21:12:19 INFO    Stereo coverage 99.2 % of the AOI (0.0 % removed by the error filter)
+21:12:19 INFO    $ dem_mosaic --hole-fill-length 50 --threads 4 /mnt/work/test/out/final/work_stereo_only.tif -o /mnt/work/test/out/final/work_filled.tif
+21:12:20 INFO      fill_holes done in 0.0 min
+21:12:20 INFO    $ dem_mosaic --priority-blending-length 25 --threads 4 /mnt/work/test/out/final/work_filled.tif /mnt/work/test/out/final/work_base_on_grid.tif -o /mnt/work/test/out/final/work_fused.tif
+21:12:21 INFO      blend_base done in 0.0 min
+21:12:21 INFO    $ gdal_translate -of COG -co COMPRESS=DEFLATE -co BLOCKSIZE=512 -co OVERVIEWS=AUTO -co RESAMPLING=AVERAGE -co BIGTIFF=IF_SAFER -co PREDICTOR=YES /mnt/work/test/out/final/work_fused.tif /mnt/work/test/out/final/dem_2m_ellipsoid.tif
+21:12:22 INFO      cog_dem_2m_ellipsoid done in 0.0 min
+21:12:22 INFO    $ dem_geoid --geoid EGM2008 --threads 4 /mnt/work/test/out/final/work_fused.tif -o /mnt/work/test/out/final/work_egm2008
+21:12:23 INFO      to_egm2008 done in 0.0 min
+21:12:23 INFO    $ gdal_translate -of COG -co COMPRESS=DEFLATE -co BLOCKSIZE=512 -co OVERVIEWS=AUTO -co RESAMPLING=AVERAGE -co BIGTIFF=IF_SAFER -co PREDICTOR=YES /mnt/work/test/out/final/work_egm2008-adj.tif /mnt/work/test/out/final/dem_2m_egm2008.tif
+21:12:23 INFO      cog_dem_2m_egm2008 done in 0.0 min
+21:12:23 INFO    $ gdal_translate -of COG -co COMPRESS=DEFLATE -co BLOCKSIZE=512 -co OVERVIEWS=AUTO -co RESAMPLING=AVERAGE -co BIGTIFF=IF_SAFER -co PREDICTOR=YES /mnt/work/test/out/final/work_stereo_only.tif /mnt/work/test/out/final/dem_2m_stereo_only_ellipsoid.tif
+21:12:24 INFO      cog_dem_2m_stereo_only_ellipsoid done in 0.0 min
+21:12:24 INFO    $ gdal_translate -of COG -co COMPRESS=DEFLATE -co BLOCKSIZE=512 -co OVERVIEWS=AUTO -co RESAMPLING=NEAREST -co BIGTIFF=IF_SAFER -co PREDICTOR=YES /mnt/work/test/out/final/work_source_mask.tif /mnt/work/test/out/final/source_mask.tif
+21:12:24 INFO      cog_source_mask done in 0.0 min
+21:12:24 INFO    == ortho
+21:12:24 INFO    $ mapproject -t dg --t_srs '+proj=utm +zone=21 +south +datum=WGS84 +units=m +no_defs' --tr 0.5 --t_projwin 353068.0 6181240.0 355404.0 6183718.0 --bundle-adjust-prefix /mnt/work/test/out/ba_aligned/run --threads 4 --ot UInt16 /mnt/work/test/out/final/dem_2m_ellipsoid.tif /mnt/work/test/data/left.NTF /mnt/work/test/data/left.XML /mnt/work/test/out/final/work_ortho.tif
+21:12:47 INFO      ortho_left done in 0.4 min
+21:12:47 INFO    $ gdal_translate -of COG -co COMPRESS=DEFLATE -co BLOCKSIZE=512 -co OVERVIEWS=AUTO -co RESAMPLING=AVERAGE -co BIGTIFF=IF_SAFER -co PREDICTOR=YES /mnt/work/test/out/final/work_ortho.tif /mnt/work/test/out/final/ortho_left_0.5m.tif
+21:12:48 INFO      cog_ortho_left_0.5m done in 0.0 min
+21:12:48 INFO    == tiles
+21:12:48 INFO      quantized-mesh z0: 2 tiles, max error 77067.34 m
+21:12:48 INFO      quantized-mesh z1: 1 tiles, max error 38533.67 m
+21:12:49 INFO      quantized-mesh z2: 1 tiles, max error 19266.83 m
+21:12:49 INFO      quantized-mesh z3: 1 tiles, max error 9633.42 m
+21:12:49 INFO      quantized-mesh z4: 1 tiles, max error 4816.71 m
+21:12:49 INFO      quantized-mesh z5: 1 tiles, max error 2408.35 m
+21:12:49 INFO      quantized-mesh z6: 1 tiles, max error 1204.18 m
+21:12:49 INFO      quantized-mesh z7: 1 tiles, max error 602.09 m
+21:12:49 INFO      quantized-mesh z8: 1 tiles, max error 301.04 m
+21:12:49 INFO      quantized-mesh z9: 1 tiles, max error 150.52 m
+21:12:49 INFO      quantized-mesh z10: 1 tiles, max error 75.26 m
+21:12:49 INFO      quantized-mesh z11: 1 tiles, max error 37.63 m
+21:12:49 INFO      quantized-mesh z12: 4 tiles, max error 18.82 m
+21:12:49 INFO      quantized-mesh z13: 4 tiles, max error 9.41 m
+21:12:49 INFO      quantized-mesh z14: 9 tiles, max error 4.70 m
+21:12:50 INFO      quantized-mesh z15: 25 tiles, max error 1.00 m
+21:12:50 INFO    quantized-mesh: 55 tiles, 0.8 MB, max zoom 15
+21:12:50 INFO      terrarium z9 done
+21:12:50 INFO      terrarium z10 done
+21:12:50 INFO      terrarium z11 done
+21:12:50 INFO      terrarium z12 done
+21:12:50 INFO      terrarium z13 done
+21:12:51 INFO      terrarium z14 done
+21:12:53 INFO      terrarium z15 done
+21:12:53 INFO    terrarium: 24 tiles, 1.9 MB, zoom 9-15
+21:12:53 INFO    == report
+21:12:53 INFO    Report: /mnt/work/test/out/quality_report.json
+21:12:53 INFO    Finished. Final products in /mnt/work/test/out/final

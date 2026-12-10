@@ -1,0 +1,115 @@
+{
+  "asp_version": "3.7.0",
+  "aoi_lonlat": [
+    -58.6,
+    -34.5,
+    -58.575,
+    -34.478
+  ],
+  "epsg": 32721,
+  "dem_win": [
+    353068.0,
+    6181240.0,
+    355404.0,
+    6183718.0
+  ],
+  "map_win": [
+    352868.0,
+    6181040.0,
+    355604.0,
+    6183918.0
+  ],
+  "disk_estimate_gb": 2.6,
+  "images": {
+    "left": "/mnt/work/test/data/left.NTF",
+    "right": "/mnt/work/test/data/right.NTF"
+  },
+  "convergence_angle_deg": 22.283562,
+  "tri_error_median_m": 0.0595703125,
+  "tri_error_nmad_m": 0.05357050523161888,
+  "tri_error_threshold_m": 0.75,
+  "ortho_ba_prefix": "/mnt/work/test/out/ba_aligned/run",
+  "coreg_shift_m": 6.457538981907198,
+  "coreg_before": {
+    "median_m": -2.349496841430664,
+    "nmad_m": 1.2058228254318237,
+    "n": 1435649
+  },
+  "coreg_after": {
+    "median_m": -0.11172866821289062,
+    "nmad_m": 1.2062243223190308,
+    "n": 1435596
+  },
+  "coreg_applied": true,
+  "dem_choice": "/mnt/work/test/out/dem/aligned-DEM.tif",
+  "freed_by_cleanup_gb": 0.87,
+  "stereo_coverage_pct": 99.2,
+  "masked_by_tri_error_pct": 0.0,
+  "quantized_mesh": {
+    "tiles": 55,
+    "mb": 0.8,
+    "maxzoom": 15
+  },
+  "terrarium": {
+    "tiles": 24,
+    "mb": 1.9,
+    "minzoom": 9,
+    "maxzoom": 15
+  },
+  "config": {
+    "left_img": "data/left.NTF",
+    "right_img": "data/right.NTF",
+    "left_xml": "data/left.XML",
+    "right_xml": "data/right.XML",
+    "base_dem": "data/copernicus_glo30.tif",
+    "base_dem_vertical": "egm2008",
+    "output_dir": "out",
+    "max_threads": 4,
+    "aoi_lonlat": [
+      -58.6,
+      -34.5,
+      -58.575,
+      -34.478
+    ],
+    "session": "dg",
+    "wv_correct": false,
+    "map_gsd": 0.5,
+    "dem_spacing": 2.0,
+    "stereo_algorithm": "asp_mgm",
+    "subpixel_mode": 9,
+    "coregister": true,
+    "coreg_max_displacement_m": 40.0,
+    "tri_error_k": 5.0,
+    "tri_error_min_m": 0.75,
+    "tri_error_max_m": 4.0,
+    "hole_fill_px": 50,
+    "blend_px": 25,
+    "make_ortho": true,
+    "tiles": [
+      "quantized-mesh",
+      "terrarium"
+    ],
+    "terrarium_format": "webp",
+    "terrarium_tile_size": 512,
+    "terrarium_min_zoom": null,
+    "qmesh_final_max_error_m": 1.0,
+    "base_context_deg": 0.15,
+    "cog_compression": "DEFLATE",
+    "disk_budget_gb": 15.0,
+    "min_free_gb": 5.0,
+    "keep_intermediates": false,
+    "extra_bundle_adjust_args": [],
+    "extra_mapproject_args": [],
+    "extra_stereo_args": [],
+    "extra_point2dem_args": []
+  },
+  "peak_work_gb_seen": 1.68,
+  "final_work_gb": 0.2,
+  "outputs": [
+    "final/dem_2m_egm2008.tif",
+    "final/dem_2m_ellipsoid.tif",
+    "final/dem_2m_stereo_only_ellipsoid.tif",
+    "final/ortho_left_0.5m.tif",
+    "final/source_mask.tif"
+  ]
+}

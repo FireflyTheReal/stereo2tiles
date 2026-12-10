@@ -1,0 +1,84 @@
+ASP 3.7.0
+Build ID: 4d34ce366
+Build date: 2026-06-08
+
+/mnt/work/StereoPipeline-3.7.0-2026-06-08-x86_64-Linux/libexec/stereo_corr -t dg --stereo-algorithm asp_mgm --subpixel-mode 9 --alignment-method none --bundle-adjust-prefix /mnt/work/test/out/ba/run /mnt/work/test/out/map/left_map.tif /mnt/work/test/out/map/right_map.tif /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML /mnt/work/test/out/stereo/run /mnt/work/test/out/base/base_ell_smooth.tif --corr-seed-mode 1 --sgm-collar-size 256 --compute-low-res-disparity-only 
+
+uname -a
+Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+cat /proc/meminfo 2>/dev/null | grep MemTotal
+MemTotal:       16367500 kB
+
+cat /proc/cpuinfo 2>/dev/null | tail -n 25
+model		: 2
+model name	: AMD EPYC 9V45 96-Core Processor
+stepping	: 1
+microcode	: 0xffffffff
+cpu MHz		: 4531.614
+cache size	: 1024 KB
+physical id	: 0
+siblings	: 4
+core id		: 1
+cpu cores	: 2
+apicid		: 3
+initial apicid	: 3
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 28
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm avx512_vp2intersect
+bugs		: sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass srso spectre_v2_user
+bogomips	: 5192.24
+TLB size	: 192 4K pages
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 48 bits physical, 48 bits virtual
+power management:
+
+
+sysctl -a hw 2>/dev/null | grep -E "ncpu|byteorder|memsize|cpufamily|cachesize|mmx|sse|machine|model" | grep -v ipv6
+
+
+
+Vision Workbench log started at 2026-12-10 21:02:58.
+
+2026-12-10 21:02:58 {0} [ console ] : Using session: dgmapdg
+2026-12-10 21:02:58 {0} [ console ] : Images before mapprojection: /mnt/work/test/data/left.NTF /mnt/work/test/data/right.NTF
+2026-12-10 21:02:58 {0} [ console ] : Mapprojection cameras: /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML
+2026-12-10 21:02:58 {0} [ console ] : Mapprojected images bundle adjustment prefixes: /mnt/work/test/out/ba/run /mnt/work/test/out/ba/run
+2026-12-10 21:02:58 {0} [ console ] : Mapprojection cam types: dg dg
+2026-12-10 21:02:58 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-left.adjust
+2026-12-10 21:02:58 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-right.adjust
+2026-12-10 21:02:58 {0} [ console ] : Loading camera model: /mnt/work/test/out/map/left_map.tif /mnt/work/test/data/left.XML
+2026-12-10 21:02:58 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-left.adjust
+2026-12-10 21:02:58 {0} [ console ] : Loading camera model: /mnt/work/test/out/map/right_map.tif /mnt/work/test/data/right.XML
+2026-12-10 21:02:58 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-right.adjust
+2026-12-10 21:02:59 {0} [ console ] : Distance between camera centers: 255824 meters.
+2026-12-10 21:02:59 {0} [ console ] : 	--> Using no pre-processing filter with stereo algorithm: asp_mgm
+2026-12-10 21:02:59 {0} [ console ] : 
+[ 2026-Dec-10 21:02:59 ]: Stage 1 --> CORRELATION
+2026-12-10 21:02:59 {0} [ console ] : 
+[ 2026-Dec-10 21:02:59 ]: Stage 1 --> LOW-RESOLUTION CORRELATION
+2026-12-10 21:02:59 {0} [ console ] : 	--> Using interest points to determine search window.
+2026-12-10 21:02:59 {0} [ console ] : 	    * Loading match file: /mnt/work/test/out/stereo/run-L__R.match
+2026-12-10 21:02:59 {0} [ console ] : Removed 21 outliers based on percentiles of differences of interest points with --outlier-removal-params.
+2026-12-10 21:02:59 {0} [ console ] : D_sub search range: Min: (-6.25, -6) width: 12.5 height: 10 px
+2026-12-10 21:03:02 {0} [ console ] : Computing the low-resolution disparity.
+2026-12-10 21:03:18 {0} [ console ] : Writing: /mnt/work/test/out/stereo/run-D_sub.tif
+2026-12-10 21:03:18 {0} [ console ] : Low-resolution disparity computation took 15.5347 s.
+2026-12-10 21:03:18 {0} [ console ] : Filtering outliers in D_sub based on --outlier-removal-params.
+2026-12-10 21:03:18 {0} [ console ] : Inlier range based on x coordinate of disparity: -2.27293 2.2861.
+2026-12-10 21:03:19 {0} [ console ] : Inlier range based on y coordinate of disparity: -3.815 4.63074.
+2026-12-10 21:03:19 {0} [ console ] : Number (and fraction) of removed outliers by disparity values in x and y: 10 (4.44426e-06).
+2026-12-10 21:03:33 {0} [ console ] : Height above datum inlier range: -33.6039 84.4007.
+2026-12-10 21:03:33 {0} [ console ] : Number (and fraction) of removed outliers by the height check: 0 (0).
+2026-12-10 21:03:33 {0} [ console ] : Triangulation error inlier range: -3.74908 4.48414.
+2026-12-10 21:03:33 {0} [ console ] : Number (and fraction) of removed outliers by the triangulation error check: 0 (0).
+2026-12-10 21:03:33 {0} [ console ] : Writing filtered D_sub: /mnt/work/test/out/stereo/run-D_sub.tif
+2026-12-10 21:03:34 {0} [ console ] : Writing triangulated point cloud based on D_sub: /mnt/work/test/out/stereo/run-PC_sub.tif
+2026-12-10 21:03:35 {0} [ console ] : 	--> Full-res search range based on D_sub: Min: (-9, -13) width: 18 height: 26
+2026-12-10 21:03:35 {0} [ console ] : 
+[ 2026-Dec-10 21:03:35 ]: LOW-RESOLUTION CORRELATION FINISHED
+2026-12-10 21:03:35 {0} [ console ] : 
+[ 2026-Dec-10 21:03:35 ]: CORRELATION FINISHED

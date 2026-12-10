@@ -1,0 +1,2 @@
+# processingStep numDoneTiles numTotalTiles
+stereo_tri 9 9
