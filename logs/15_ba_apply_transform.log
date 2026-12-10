@@ -1,0 +1,22 @@
+# bundle_adjust -t dg /mnt/work/test/data/left.NTF /mnt/work/test/data/right.NTF /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML --input-adjustments-prefix /mnt/work/test/out/ba/run --initial-transform /mnt/work/test/out/align/vertical-transform.txt --apply-initial-transform-only -o /mnt/work/test/out/ba_aligned/run
+# started 2026-12-10T21:43:29.632289
+	--> Setting number of processing threads to: 4
+Writing log: /mnt/work/test/out/ba_aligned/run-log-bundle_adjust-12-10-2143-49495.txt
+Loading camera model: /mnt/work/test/data/left.NTF /mnt/work/test/data/left.XML
+Datum:
+Geodetic Datum --> Name: WGS_1984  Spheroid: WGS 84  Semi-major axis: 6378137  Semi-minor axis: 6356752.3142451793  Meridian: Greenwich at 0  Proj4 Str: +proj=longlat +datum=WGS84 +no_defs
+Reading the alignment transform from: /mnt/work/test/out/align/vertical-transform.txt
+Initial transform:
+Matrix4x4((1,0,0,0.957901)(0,1,0,-1.56852)(0,0,1,-1.26263)(0,0,0,1))
+Loading the cameras.
+Using session: dg
+Loading cameras elapsed time: 0.034553 seconds.
+Reading camera adjustment: /mnt/work/test/out/ba/run-left.adjust
+Reading camera adjustment: /mnt/work/test/out/ba/run-right.adjust
+Writing: /mnt/work/test/out/ba_aligned/run-left.adjust
+Writing: /mnt/work/test/out/ba_aligned/run-right.adjust
+Writing: /mnt/work/test/out/ba_aligned/run-left.adjusted_state.json
+Writing: /mnt/work/test/out/ba_aligned/run-right.adjusted_state.json
+Saving cameras elapsed time: 0.022374 seconds.
+Writing: /mnt/work/test/out/ba_aligned/run-image_list.txt
+Writing: /mnt/work/test/out/ba_aligned/run-camera_list.txt

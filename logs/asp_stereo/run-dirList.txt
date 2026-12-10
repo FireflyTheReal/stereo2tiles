@@ -1,0 +1,9 @@
+/mnt/work/test/out/stereo/run-0_0_2048_2048
+/mnt/work/test/out/stereo/run-2048_0_2048_2048
+/mnt/work/test/out/stereo/run-4096_0_1376_2048
+/mnt/work/test/out/stereo/run-0_2048_2048_2048
+/mnt/work/test/out/stereo/run-2048_2048_2048_2048
+/mnt/work/test/out/stereo/run-4096_2048_1376_2048
+/mnt/work/test/out/stereo/run-0_4096_2048_1660
+/mnt/work/test/out/stereo/run-2048_4096_2048_1660
+/mnt/work/test/out/stereo/run-4096_4096_1376_1660

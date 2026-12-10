@@ -1,0 +1,5 @@
+# gdalwarp -overwrite -t_srs EPSG:32721 -tr 30 30 -te 353068.0 6181240.0 355404.0 6183718.0 -dstnodata -9999.0 -ot Float32 -r average /mnt/work/test/out/dem/raw-DEM.tif /mnt/work/test/out/align/src_30m.tif
+# started 2026-12-10T21:42:34.284577
+Creating output file that is 78P x 83L.
+Processing /mnt/work/test/out/dem/raw-DEM.tif [1/1] : 0Using internal nodata values (e.g. -9999) for image /mnt/work/test/out/dem/raw-DEM.tif.
+...10...20...30...40...50...60...70...80...90...100 - done.

@@ -1,0 +1,84 @@
+ASP 3.7.0
+Build ID: 4d34ce366
+Build date: 2026-06-08
+
+/mnt/work/StereoPipeline-3.7.0-2026-06-08-x86_64-Linux/libexec/stereo_corr -t dg --stereo-algorithm asp_mgm --subpixel-mode 9 --alignment-method none --bundle-adjust-prefix /mnt/work/test/out/ba/run /mnt/work/test/out/map/left_map.tif /mnt/work/test/out/map/right_map.tif /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML /mnt/work/test/out/stereo/run /mnt/work/test/out/base/base_ell_smooth.tif --corr-seed-mode 1 --sgm-collar-size 256 --compute-low-res-disparity-only 
+
+uname -a
+Linux ip-10-0-138-176 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+cat /proc/meminfo 2>/dev/null | grep MemTotal
+MemTotal:       16078396 kB
+
+cat /proc/cpuinfo 2>/dev/null | tail -n 25
+model		: 173
+model name	: Intel(R) Xeon(R) 6975P-C
+stepping	: 1
+microcode	: 0x1000434
+cpu MHz		: 3900.078
+cache size	: 491520 KB
+physical id	: 0
+siblings	: 4
+core id		: 1
+cpu cores	: 2
+apicid		: 3
+initial apicid	: 3
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 36
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb ept_5level flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid shadow_vmcs pml tsc_scaling usr_wait_pause
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs bhi spectre_v2_user
+bogomips	: 5400.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 48 bits physical, 48 bits virtual
+power management:
+
+
+sysctl -a hw 2>/dev/null | grep -E "ncpu|byteorder|memsize|cpufamily|cachesize|mmx|sse|machine|model" | grep -v ipv6
+
+
+
+Vision Workbench log started at 2026-12-10 21:32:29.
+
+2026-12-10 21:32:29 {0} [ console ] : Using session: dgmapdg
+2026-12-10 21:32:29 {0} [ console ] : Images before mapprojection: /mnt/work/test/data/left.NTF /mnt/work/test/data/right.NTF
+2026-12-10 21:32:29 {0} [ console ] : Mapprojection cameras: /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML
+2026-12-10 21:32:29 {0} [ console ] : Mapprojected images bundle adjustment prefixes: /mnt/work/test/out/ba/run /mnt/work/test/out/ba/run
+2026-12-10 21:32:29 {0} [ console ] : Mapprojection cam types: dg dg
+2026-12-10 21:32:29 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-left.adjust
+2026-12-10 21:32:29 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-right.adjust
+2026-12-10 21:32:29 {0} [ console ] : Loading camera model: /mnt/work/test/out/map/left_map.tif /mnt/work/test/data/left.XML
+2026-12-10 21:32:29 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-left.adjust
+2026-12-10 21:32:29 {0} [ console ] : Loading camera model: /mnt/work/test/out/map/right_map.tif /mnt/work/test/data/right.XML
+2026-12-10 21:32:29 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-right.adjust
+2026-12-10 21:32:29 {0} [ console ] : Distance between camera centers: 255824 meters.
+2026-12-10 21:32:29 {0} [ console ] : 	--> Using no pre-processing filter with stereo algorithm: asp_mgm
+2026-12-10 21:32:29 {0} [ console ] : 
+[ 2026-Dec-10 21:32:29 ]: Stage 1 --> CORRELATION
+2026-12-10 21:32:29 {0} [ console ] : 
+[ 2026-Dec-10 21:32:29 ]: Stage 1 --> LOW-RESOLUTION CORRELATION
+2026-12-10 21:32:29 {0} [ console ] : 	--> Using interest points to determine search window.
+2026-12-10 21:32:29 {0} [ console ] : 	    * Loading match file: /mnt/work/test/out/stereo/run-L__R.match
+2026-12-10 21:32:29 {0} [ console ] : Removed 21 outliers based on percentiles of differences of interest points with --outlier-removal-params.
+2026-12-10 21:32:29 {0} [ console ] : D_sub search range: Min: (-6.25, -6) width: 12.5 height: 10 px
+2026-12-10 21:32:32 {0} [ console ] : Computing the low-resolution disparity.
+2026-12-10 21:32:49 {0} [ console ] : Writing: /mnt/work/test/out/stereo/run-D_sub.tif
+2026-12-10 21:32:49 {0} [ console ] : Low-resolution disparity computation took 17.448 s.
+2026-12-10 21:32:49 {0} [ console ] : Filtering outliers in D_sub based on --outlier-removal-params.
+2026-12-10 21:32:49 {0} [ console ] : Inlier range based on x coordinate of disparity: -2.27046 2.28621.
+2026-12-10 21:32:50 {0} [ console ] : Inlier range based on y coordinate of disparity: -3.80805 4.62703.
+2026-12-10 21:32:50 {0} [ console ] : Number (and fraction) of removed outliers by disparity values in x and y: 10 (4.44426e-06).
+2026-12-10 21:33:05 {0} [ console ] : Height above datum inlier range: -33.6101 84.405.
+2026-12-10 21:33:05 {0} [ console ] : Number (and fraction) of removed outliers by the height check: 0 (0).
+2026-12-10 21:33:05 {0} [ console ] : Triangulation error inlier range: -3.75522 4.49249.
+2026-12-10 21:33:05 {0} [ console ] : Number (and fraction) of removed outliers by the triangulation error check: 0 (0).
+2026-12-10 21:33:05 {0} [ console ] : Writing filtered D_sub: /mnt/work/test/out/stereo/run-D_sub.tif
+2026-12-10 21:33:05 {0} [ console ] : Writing triangulated point cloud based on D_sub: /mnt/work/test/out/stereo/run-PC_sub.tif
+2026-12-10 21:33:06 {0} [ console ] : 	--> Full-res search range based on D_sub: Min: (-9, -13) width: 18 height: 26
+2026-12-10 21:33:06 {0} [ console ] : 
+[ 2026-Dec-10 21:33:06 ]: LOW-RESOLUTION CORRELATION FINISHED
+2026-12-10 21:33:06 {0} [ console ] : 
+[ 2026-Dec-10 21:33:06 ]: CORRELATION FINISHED

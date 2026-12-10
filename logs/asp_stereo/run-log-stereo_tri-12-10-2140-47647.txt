@@ -1,0 +1,66 @@
+ASP 3.7.0
+Build ID: 4d34ce366
+Build date: 2026-06-08
+
+/mnt/work/StereoPipeline-3.7.0-2026-06-08-x86_64-Linux/libexec/stereo_tri -t dg --stereo-algorithm asp_mgm --subpixel-mode 9 --alignment-method none --bundle-adjust-prefix /mnt/work/test/out/ba/run /mnt/work/test/out/map/left_map.tif /mnt/work/test/out/map/right_map.tif /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML /mnt/work/test/out/stereo/run /mnt/work/test/out/base/base_ell_smooth.tif --corr-seed-mode 1 --sgm-collar-size 256 --compute-point-cloud-center-only --threads 4 
+
+uname -a
+Linux ip-10-0-138-176 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+cat /proc/meminfo 2>/dev/null | grep MemTotal
+MemTotal:       16078396 kB
+
+cat /proc/cpuinfo 2>/dev/null | tail -n 25
+model		: 173
+model name	: Intel(R) Xeon(R) 6975P-C
+stepping	: 1
+microcode	: 0x1000434
+cpu MHz		: 3899.455
+cache size	: 491520 KB
+physical id	: 0
+siblings	: 4
+core id		: 1
+cpu cores	: 2
+apicid		: 3
+initial apicid	: 3
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 36
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb ept_5level flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid shadow_vmcs pml tsc_scaling usr_wait_pause
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs bhi spectre_v2_user
+bogomips	: 5400.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 48 bits physical, 48 bits virtual
+power management:
+
+
+sysctl -a hw 2>/dev/null | grep -E "ncpu|byteorder|memsize|cpufamily|cachesize|mmx|sse|machine|model" | grep -v ipv6
+
+
+
+Vision Workbench log started at 2026-12-10 21:40:41.
+
+2026-12-10 21:40:41 {0} [ console ] : Using session: dgmapdg
+2026-12-10 21:40:41 {0} [ console ] : Images before mapprojection: /mnt/work/test/data/left.NTF /mnt/work/test/data/right.NTF
+2026-12-10 21:40:41 {0} [ console ] : Mapprojection cameras: /mnt/work/test/data/left.XML /mnt/work/test/data/right.XML
+2026-12-10 21:40:41 {0} [ console ] : Mapprojected images bundle adjustment prefixes: /mnt/work/test/out/ba/run /mnt/work/test/out/ba/run
+2026-12-10 21:40:41 {0} [ console ] : Mapprojection cam types: dg dg
+2026-12-10 21:40:41 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-left.adjust
+2026-12-10 21:40:41 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-right.adjust
+2026-12-10 21:40:41 {0} [ console ] : Loading camera model: /mnt/work/test/out/map/left_map.tif /mnt/work/test/data/left.XML
+2026-12-10 21:40:41 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-left.adjust
+2026-12-10 21:40:41 {0} [ console ] : Loading camera model: /mnt/work/test/out/map/right_map.tif /mnt/work/test/data/right.XML
+2026-12-10 21:40:41 {0} [ console ] : Using adjusted camera model: /mnt/work/test/out/ba/run-right.adjust
+2026-12-10 21:40:41 {0} [ console ] : Distance between camera centers: 255824 meters.
+2026-12-10 21:40:41 {0} [ console ] : Convergence angle percentiles (in degrees) based on interest point matches:
+2026-12-10 21:40:41 {0} [ console ] : 	25% 22.2825, 50% 22.2834, 75% 22.2844.
+2026-12-10 21:40:41 {0} [ console ] : 	--> Inputs are map projected.
+2026-12-10 21:40:41 {0} [ console ] : 	--> Generating a 3D point cloud.
+2026-12-10 21:40:43 {0} [ console ] : Writing point cloud center: /mnt/work/test/out/stereo/run-PC-center.txt
+2026-12-10 21:40:43 {0} [ console ] : Elapsed time in point cloud center estimation: 1.56964 seconds.
+2026-12-10 21:40:43 {0} [ console ] : Computed the point cloud center.
+2026-12-10 21:40:43 {0} [ console ] : 
+[ 2026-Dec-10 21:40:43 ]: TRIANGULATION FINISHED

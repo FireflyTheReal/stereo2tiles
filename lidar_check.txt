@@ -1,0 +1,6 @@
+DEM minus lidar DSM on 109656 common 2 m cells (all WGS84 ellipsoid heights):
+stereo only (2 m)            cover  99.1 %  median  +0.00 m  NMAD  0.88 m  RMSE   2.94 m  |err|<1 m  63.6 %  <2 m  75.4 %
+fused (stereo + base)        cover 100.0 %  median  +0.00 m  NMAD  0.88 m  RMSE   2.94 m  |err|<1 m  63.6 %  <2 m  75.4 %
+before co-registration       cover  99.1 %  median  -2.23 m  NMAD  0.88 m  RMSE   4.02 m  |err|<1 m   6.2 %  <2 m  34.7 %
+Copernicus 30 m (base)       cover 100.0 %  median  +0.56 m  NMAD  2.42 m  RMSE   3.22 m  |err|<1 m  28.9 %  <2 m  53.7 %
+Lower NMAD is better. Buildings and trees make DSM errors larger than on bare ground; the lidar was flown months after the images.
